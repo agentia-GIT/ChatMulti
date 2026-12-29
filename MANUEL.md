@@ -1,4 +1,4 @@
-# ChatMulti — manuel d'utilisation (version 1.5.0)
+# ChatMulti — manuel d'utilisation (version 1.6.0)
 
 ChatMulti est un chat IA **gratuit et sans inscription**. Il tourne sur votre PC (adresse `http://127.0.0.1:<port>`), garde tout en fichiers JSON dans le dossier `data` à côté du programme, et choisit pour vous la meilleure IA disponible.
 
@@ -29,14 +29,15 @@ Passez la souris sur un bouton pour une description complète. Le menu déroulan
 **Paramètres › Routage › Mode Raisonnement** : nombre de pistes (1 à 3), chats web autorisés ou non, et **consigne de chaque agent** (A, B, C, D). Champ vide = consigne par défaut. Chaque étape reçoit le travail des précédentes et les résultats Web auto.
 
 ## 6. Recherche web (Web auto)
-Wikipédia, DuckDuckGo, SearXNG optionnel. Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
+Wikipédia, DuckDuckGo, **Reddit** (discussions et avis ; sous-reddit facultatif ; recherche publique sans compte, que Reddit peut limiter), SearXNG optionnel. Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
 
 ## 7. Conversations et fichiers
 Recherche plein texte, renommer, épingler, exporter (Markdown/JSON), importer, supprimer. Demandez un fichier (xlsx, docx, pdf, csv, etc.) dans votre message : il est généré et proposé au téléchargement.
 
 ## 8. Sauvegarde et mise à jour
 - **Sauvegarde** : copiez le dossier `data` (à côté de l'exe).
-- **Mise à jour** : extrayez le nouveau ZIP dans un nouveau dossier, puis copiez-y votre dossier `data`. La version est affichée en haut à gauche et dans `CHANGELOG.md`.
+- **Mise à jour** : **Paramètres › Mises à jour** → *Rechercher* → *Télécharger* → *Installer et redémarrer*. Rien n'est installé sans votre clic ; vos conversations et réglages (dossier `data`) ne sont pas touchés ; l'ancien exe reste dans `ChatMulti.previous.exe` (pour revenir en arrière, remplacez `ChatMulti.exe` par ce fichier ChatMulti fermé). Un point ● sur le bouton Paramètres signale une nouvelle version. La recherche automatique au lancement est désactivable.
+- **Mise à jour manuelle** : extrayez le ZIP d'une version dans un nouveau dossier, puis copiez-y votre dossier `data`.
 
 ## 9. Confidentialité et sécurité
 Le serveur n'écoute que `127.0.0.1` (contrôles Host/Origin). Aucune télémétrie. Les IA et sites que vous configurez reçoivent vos questions. Les chats web sont pilotés uniquement par une connexion locale.
@@ -45,3 +46,4 @@ Le serveur n'écoute que `127.0.0.1` (contrôles Host/Origin). Aucune télémét
 - Version Windows non signée ; certains antivirus la signalent.
 - Les chats web dépendent de la structure des sites : peuvent nécessiter un réglage.
 - Les modes Hybride et Raisonnement consomment plus de quotas gratuits.
+- La mise à jour utilise l'API GitHub anonyme (limitée par heure et par adresse IP) et ne passe pas par un proxy d'entreprise configuré dans Windows.

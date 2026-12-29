@@ -5,6 +5,15 @@ La version courante est définie dans `lib/version.js` (et `package.json`), affi
 
 > Les entrées **1.0.0 à 1.4.0** ont été **reconstituées après coup** à partir de l'historique des demandes : la gestion de version n'existait pas avant la 1.5.0, les numéros intermédiaires n'ont jamais été publiés.
 
+## [1.6.0] — 2026-12-29
+### Ajouté
+- **Mises à jour** (Paramètres › Mises à jour) : recherche de la dernière version publiée sur https://github.com/agentia-GIT/ChatMulti, notes de version filtrées, téléchargement vérifié (empreinte publiée par GitHub, contrôle du ZIP et de l'exe), installation sur clic pour `ChatMulti.exe` sous Windows (l'ancien exe est gardé sous le nom `ChatMulti.previous.exe`, le dossier `data` n'est jamais touché). Recherche automatique au lancement (désactivable) ; point ● sur le bouton Paramètres quand une version est disponible.
+- **Source Reddit** (discussions, avis, retours d'expérience) : recherche publique sans compte, sous-reddit facultatif, repli sur le flux Atom si Reddit refuse l'API JSON anonyme, contenus NSFW exclus. Ajoutée une seule fois aux réglages existants (si vous la supprimez, elle ne revient pas) ; importable (`type: reddit`, `subreddit: …`).
+### Modifié
+- Écran d'accueil : retrait de la liste de pastilles des fournisseurs IA (un avertissement n'apparaît que si aucune IA n'est activée).
+### Tests
+- 69 tests automatiques (Reddit, mises à jour avec faux GitHub). **Non testé sous Windows** : l'installation automatique de l'exe (script `.bat` de remplacement) n'a pas pu être exécutée ; la recherche réelle sur GitHub et Reddit depuis l'application n'a pas été éprouvée de bout en bout (format de l'API GitHub et empreinte vérifiés à la main sur le dépôt).
+
 ## [1.5.0] — 2026-12-29
 ### Ajouté
 - **Mode Raisonnement** (équipe d'agents) : A analyse le problème → B propose 1 à 3 solutions en parallèle sur des IA différentes → C vérifie et optimise avec une IA différente de celles de B → D rédige la synthèse finale (affichée en direct). Exécutants : IA à API et/ou chats web ; Web auto consulté une seule fois et partagé. Secours à chaque étape (une IA en échec est remplacée ; si A échoue on continue sans analyse ; si D échoue on renvoie la vérification ou la meilleure solution).
