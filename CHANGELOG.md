@@ -5,6 +5,17 @@ La version courante est définie dans `lib/version.js` (et `package.json`), affi
 
 > Les entrées **1.0.0 à 1.4.0** ont été **reconstituées après coup** à partir de l'historique des demandes : la gestion de version n'existait pas avant la 1.5.0, les numéros intermédiaires n'ont jamais été publiés.
 
+## [1.8.0] — 2026-12-29
+### Ajouté
+- **Moteur SearXNG intégré, sans Docker ni Python ni installation** : ChatMulti lance lui-même SearXNG **en arrière-plan à l'usage** (première recherche en mode SearXNG) et le **ferme à la fermeture de l'application** — y compris si ChatMulti est tué brutalement (le moteur se ferme quand son entrée standard se ferme). Écoute uniquement sur `127.0.0.1`, port libre, secret aléatoire à chaque démarrage, moteurs DuckDuckGo / Brave / Yahoo / Mwmbl / Wikipédia (Google, Bing et Qwant désactivés).
+- **Téléchargement unique, sur demande et vérifié** : un clic sur « 🔎 Web : SearXNG » (ou Paramètres › Sources › SearXNG › « Télécharger le moteur ») propose ≈ 22 Mo, avec confirmation. L'exécutable tiers (SearXNG compilé, licence AGPL, projet `@searxng-js` : https://github.com/AkaraChen/searxng) vient de `registry.npmjs.org` ; version **0.1.3** et empreinte **SHA-512** figées dans l'application : archive rejetée si une seule différence. Jamais de téléchargement sans votre accord. Suppression possible à tout moment.
+- Carte SearXNG des Paramètres : choix « Moteur intégré / Instance externe (URL) », état (en marche, arrêté, téléchargement avec progression), boutons Télécharger / Démarrer / Arrêter / Supprimer. Le bouton du haut affiche la progression du téléchargement.
+### Modifié
+- SearXNG est préréglé sur le **moteur intégré** (au lieu de `http://127.0.0.1:8080` / Docker). Une ancienne préconfiguration Docker non modifiée est convertie une seule fois ; une URL que vous avez saisie est conservée (instance externe). Les fichiers Docker restent dans `extras/SearXNG` des sources mais ne sont plus dans le ZIP.
+### Tests
+- 85 tests automatiques (10 nouveaux : lecture tar, téléchargement refusé sans accord / à empreinte fausse, extraction, démarrage, recherche, arrêt et relance, fermeture avec ChatMulti y compris arrêt brutal, suppression, adresses autorisées). Interface contrôlée dans un navigateur de test (confirmation, progression, démarrage, arrêt).
+- **Non vérifié** : le **vrai** exécutable SearXNG n'a **jamais été lancé** (ni sous Linux, ni sous Windows) : les tests utilisent un faux exécutable qui reproduit le protocole documenté par le paquet (variables `SEARXNG_*`, `/healthz`, arrêt à la fermeture de l'entrée standard). Les noms de moteurs du fichier de réglages, la durée du premier démarrage (décompression dans `%LOCALAPPDATA%\searxng-js`), l'antivirus / SmartScreen face à un exécutable non signé et les résultats réels des moteurs restent à constater sur votre PC. Si un moteur répond par un blocage (captcha), la recherche classique prend le relais.
+
 ## [1.7.0] — 2026-12-29
 ### Ajouté
 - **Bouton « 🔎 Web : Classique / SearXNG » dans la barre du haut** (à côté des modes) : un clic bascule la recherche web entre la **recherche classique** (Wikipédia, DuckDuckGo, Reddit… sans SearXNG) et **SearXNG seul** (votre métamoteur local). Info-bulle détaillée, choix mémorisé, valable pour tous les modes (Auto, Multi, Hybride, Raisonnement). Pastille de couleur : verte = SearXNG joignable, rouge = injoignable ou non configuré, grise = vérification en cours.
