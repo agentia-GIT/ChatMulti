@@ -1,4 +1,4 @@
-# ChatMulti — manuel d'utilisation (version 1.6.1)
+# ChatMulti — manuel d'utilisation (version 1.7.0)
 
 ChatMulti est un chat IA **gratuit et sans inscription**. Il tourne sur votre PC (adresse `http://127.0.0.1:<port>`), garde tout en fichiers JSON dans le dossier `data` à côté du programme, et choisit pour vous la meilleure IA disponible.
 
@@ -29,7 +29,11 @@ Passez la souris sur un bouton pour une description complète. Le menu déroulan
 **Paramètres › Routage › Mode Raisonnement** : nombre de pistes (1 à 3), chats web autorisés ou non, et **consigne de chaque agent** (A, B, C, D). Champ vide = consigne par défaut. Chaque étape reçoit le travail des précédentes et les résultats Web auto.
 
 ## 6. Recherche web (Web auto)
-Wikipédia, DuckDuckGo, **Reddit** (discussions et avis ; sous-reddit facultatif ; Reddit ayant fermé son accès anonyme, la recherche passe par DuckDuckGo limité à reddit.com : titres, liens et extraits, pas le fil complet), SearXNG optionnel. Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
+Wikipédia, DuckDuckGo, **Reddit** (discussions et avis ; sous-reddit facultatif ; Reddit ayant fermé son accès anonyme, la recherche passe par DuckDuckGo limité à reddit.com : titres, liens et extraits, pas le fil complet), SearXNG optionnel (voir ci-dessous). Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
+
+### SearXNG et bouton « Web » (barre du haut)
+Le bouton **🔎 Web : Classique / SearXNG** bascule la recherche web : *Classique* = Wikipédia, DuckDuckGo, Reddit et les autres sources activées ; *SearXNG* = votre métamoteur SearXNG seul. Si SearXNG est arrêté ou ne renvoie rien, la recherche classique prend le relais automatiquement. Pastille : verte = joignable, rouge = injoignable, grise = vérification. Le réglage par défaut se change dans Paramètres › Routage.
+**Installer SearXNG** (Docker Desktop requis) : dézippez, ouvrez le dossier `SearXNG`, lancez `Installer SearXNG.bat` (génère un secret local, démarre le conteneur sur `http://127.0.0.1:8080`, accessible uniquement depuis ce PC). ChatMulti est déjà réglé sur cette adresse. Arrêt : `docker compose down` dans ce dossier. Sans Docker, laissez le mode *Classique* ou saisissez l'URL d'une instance existante (Paramètres › Sources › SearXNG ; le format JSON doit être autorisé : `search.formats: [html, json]`).
 
 ## 7. Conversations et fichiers
 Recherche plein texte, renommer, épingler, exporter (Markdown/JSON), importer, supprimer. Demandez un fichier (xlsx, docx, pdf, csv, etc.) dans votre message : il est généré et proposé au téléchargement.

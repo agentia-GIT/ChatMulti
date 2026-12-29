@@ -5,6 +5,17 @@ La version courante est définie dans `lib/version.js` (et `package.json`), affi
 
 > Les entrées **1.0.0 à 1.4.0** ont été **reconstituées après coup** à partir de l'historique des demandes : la gestion de version n'existait pas avant la 1.5.0, les numéros intermédiaires n'ont jamais été publiés.
 
+## [1.7.0] — 2026-12-29
+### Ajouté
+- **Bouton « 🔎 Web : Classique / SearXNG » dans la barre du haut** (à côté des modes) : un clic bascule la recherche web entre la **recherche classique** (Wikipédia, DuckDuckGo, Reddit… sans SearXNG) et **SearXNG seul** (votre métamoteur local). Info-bulle détaillée, choix mémorisé, valable pour tous les modes (Auto, Multi, Hybride, Raisonnement). Pastille de couleur : verte = SearXNG joignable, rouge = injoignable ou non configuré, grise = vérification en cours.
+- **Repli automatique** : en mode SearXNG, si l'instance est arrêtée ou ne renvoie rien, la recherche classique prend le relais pour la question en cours, et l'application le signale (message + rapport des sources).
+- **SearXNG préconfiguré et activé** sur `http://127.0.0.1:8080` (une seule fois ; une URL que vous avez déjà saisie n'est jamais écrasée). Test de connexion dédié (`/api/searxng/status`) avec messages d'erreur clairs (instance arrêtée, JSON non activé, réponse non JSON).
+- **Installation de SearXNG en un clic** : dossier `SearXNG\` dans le ZIP (`Installer SearXNG.bat`, `docker-compose.yml`, `config\settings.yml`) — nécessite Docker Desktop ; instance liée à `127.0.0.1` uniquement, secret généré localement, format JSON activé.
+- Paramètres › Routage : réglage « Moteur de recherche web par défaut » (Classique / SearXNG).
+### Tests
+- 75 tests automatiques (6 nouveaux : résolution classique/SearXNG, état SearXNG, chat selon le mode, repli, Hybride/Raisonnement, préconfiguration unique). Interface contrôlée dans un navigateur de test.
+- **Non vérifié** : les fichiers Docker/SearXNG n'ont jamais été exécutés (pas de Docker dans l'environnement de développement) ; l'exe Windows n'a pas été lancé sous Windows.
+
 ## [1.6.1] — 2026-12-29
 ### Corrigé
 - **Source Reddit** : « Reddit refuse la recherche anonyme (HTTP 403) ». Reddit a fermé en 2026 son accès anonyme (`.json` en 403, flux RSS arrêtés, old.reddit derrière une connexion) ; l'ancienne méthode ne pouvait plus fonctionner et ChatMulti ne cherche pas à contourner ce blocage. La source interroge désormais Reddit **via une recherche DuckDuckGo limitée à reddit.com** (`site:reddit.com`, ou `site:reddit.com/r/<sous-reddit>`) : titres, liens et extraits des discussions indexées, sans le contenu complet des fils. Domaine contrôlé strictement (reddit.com et sous-domaines), doublons retirés. Si DuckDuckGo demande une vérification, l'erreur est explicite et les autres sources continuent de répondre.
