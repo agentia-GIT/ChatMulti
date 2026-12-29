@@ -1,4 +1,4 @@
-# ChatMulti — manuel d'utilisation (version 1.6.0)
+# ChatMulti — manuel d'utilisation (version 1.6.1)
 
 ChatMulti est un chat IA **gratuit et sans inscription**. Il tourne sur votre PC (adresse `http://127.0.0.1:<port>`), garde tout en fichiers JSON dans le dossier `data` à côté du programme, et choisit pour vous la meilleure IA disponible.
 
@@ -29,7 +29,7 @@ Passez la souris sur un bouton pour une description complète. Le menu déroulan
 **Paramètres › Routage › Mode Raisonnement** : nombre de pistes (1 à 3), chats web autorisés ou non, et **consigne de chaque agent** (A, B, C, D). Champ vide = consigne par défaut. Chaque étape reçoit le travail des précédentes et les résultats Web auto.
 
 ## 6. Recherche web (Web auto)
-Wikipédia, DuckDuckGo, **Reddit** (discussions et avis ; sous-reddit facultatif ; recherche publique sans compte, que Reddit peut limiter), SearXNG optionnel. Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
+Wikipédia, DuckDuckGo, **Reddit** (discussions et avis ; sous-reddit facultatif ; Reddit ayant fermé son accès anonyme, la recherche passe par DuckDuckGo limité à reddit.com : titres, liens et extraits, pas le fil complet), SearXNG optionnel. Réglage : automatique, toujours ou jamais. Les extraits sont cités `[1] [2]`.
 
 ## 7. Conversations et fichiers
 Recherche plein texte, renommer, épingler, exporter (Markdown/JSON), importer, supprimer. Demandez un fichier (xlsx, docx, pdf, csv, etc.) dans votre message : il est généré et proposé au téléchargement.

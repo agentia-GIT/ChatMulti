@@ -5,10 +5,16 @@ La version courante est définie dans `lib/version.js` (et `package.json`), affi
 
 > Les entrées **1.0.0 à 1.4.0** ont été **reconstituées après coup** à partir de l'historique des demandes : la gestion de version n'existait pas avant la 1.5.0, les numéros intermédiaires n'ont jamais été publiés.
 
+## [1.6.1] — 2026-12-29
+### Corrigé
+- **Source Reddit** : « Reddit refuse la recherche anonyme (HTTP 403) ». Reddit a fermé en 2026 son accès anonyme (`.json` en 403, flux RSS arrêtés, old.reddit derrière une connexion) ; l'ancienne méthode ne pouvait plus fonctionner et ChatMulti ne cherche pas à contourner ce blocage. La source interroge désormais Reddit **via une recherche DuckDuckGo limitée à reddit.com** (`site:reddit.com`, ou `site:reddit.com/r/<sous-reddit>`) : titres, liens et extraits des discussions indexées, sans le contenu complet des fils. Domaine contrôlé strictement (reddit.com et sous-domaines), doublons retirés. Si DuckDuckGo demande une vérification, l'erreur est explicite et les autres sources continuent de répondre.
+### Tests
+- 69 tests automatiques. **Non vérifié** : la recherche réelle via DuckDuckGo depuis votre PC (testée avec un faux DuckDuckGo).
+
 ## [1.6.0] — 2026-12-29
 ### Ajouté
 - **Mises à jour** (Paramètres › Mises à jour) : recherche de la dernière version publiée sur https://github.com/agentia-GIT/ChatMulti, notes de version filtrées, téléchargement vérifié (empreinte publiée par GitHub, contrôle du ZIP et de l'exe), installation sur clic pour `ChatMulti.exe` sous Windows (l'ancien exe est gardé sous le nom `ChatMulti.previous.exe`, le dossier `data` n'est jamais touché). Recherche automatique au lancement (désactivable) ; point ● sur le bouton Paramètres quand une version est disponible.
-- **Source Reddit** (discussions, avis, retours d'expérience) : recherche publique sans compte, sous-reddit facultatif, repli sur le flux Atom si Reddit refuse l'API JSON anonyme, contenus NSFW exclus. Ajoutée une seule fois aux réglages existants (si vous la supprimez, elle ne revient pas) ; importable (`type: reddit`, `subreddit: …`).
+- **Source Reddit** (discussions, avis, retours d'expérience ; méthode remplacée en 1.6.1) : sous-reddit facultatif. Ajoutée une seule fois aux réglages existants (si vous la supprimez, elle ne revient pas) ; importable (`type: reddit`, `subreddit: …`).
 ### Modifié
 - Écran d'accueil : retrait de la liste de pastilles des fournisseurs IA (un avertissement n'apparaît que si aucune IA n'est activée).
 ### Tests
